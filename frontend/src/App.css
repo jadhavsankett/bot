@@ -1,0 +1,311 @@
+/* Instagram-like Chat UI with Dark Mode */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  --bg-color: #fafafa;
+  --header-bg: #ffffff;
+  --text-color: #262626;
+  --secondary-text: #8e8e8e;
+  --border-color: #efefef;
+  --input-bg: #efefef;
+  --message-bg-bot: #efefef;
+  --message-bg-me: #0095f6;
+  --message-text-me: #ffffff;
+  --date-divider-bg: #efefef;
+  --active-icon: #0095f6;
+  --empty-state-text: #8e8e8e;
+}
+
+.dark-mode {
+  --bg-color: #121212;
+  --header-bg: #1e1e1e;
+  --text-color: #e1e1e1;
+  --secondary-text: #a8a8a8;
+  --border-color: #2a2a2a;
+  --input-bg: #2a2a2a;
+  --message-bg-bot: #2a2a2a;
+  --message-bg-me: #3797F0;
+  --message-text-me: #ffffff;
+  --date-divider-bg: #2a2a2a;
+  --active-icon: #3797F0;
+  --empty-state-text: #a8a8a8;
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  transition: background-color 0.3s ease;
+}
+
+.instagram-chat {
+  width: 100%;
+  max-width: 400px;
+  height: 90vh;
+  background-color: var(--header-bg);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Chat Header */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background-color: var(--header-bg);
+  z-index: 1;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-pic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--secondary-text);
+  margin-top: 2px;
+  transition: color 0.3s ease;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* Messages Area */
+.chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: var(--bg-color);
+  transition: background-color 0.3s ease;
+}
+
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--empty-state-text);
+  font-size: 14px;
+  text-align: center;
+  padding: 20px;
+}
+
+.date-divider {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.date-divider span {
+  background-color: var(--date-divider-bg);
+  color: var(--secondary-text);
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.message-container {
+  display: flex;
+  gap: 8px;
+  max-width: 80%;
+}
+
+.message-container.me {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  align-self: flex-end;
+  margin-bottom: 16px;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.message-bubble {
+  padding: 8px 12px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.message-bubble.me {
+  background-color: var(--message-bg-me);
+  color: var(--message-text-me);
+  border-bottom-right-radius: 4px;
+}
+
+.message-bubble.bot {
+  background-color: var(--message-bg-bot);
+  color: var(--text-color);
+  border-bottom-left-radius: 4px;
+}
+
+.message-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--secondary-text);
+  padding: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.message-container.me .message-time {
+  justify-content: flex-end;
+}
+
+.read-receipt {
+  display: inline-flex;
+}
+
+/* Input Area */
+.chat-input-container {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: var(--header-bg);
+  border-top: 1px solid var(--border-color);
+  gap: 8px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: var(--input-bg);
+  border-radius: 20px;
+  padding: 0 12px;
+  transition: background-color 0.3s ease;
+}
+
+.chat-input-container input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 14px;
+  outline: none;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.chat-input-container input::placeholder {
+  color: var(--secondary-text);
+  transition: color 0.3s ease;
+}
+
+.attachment-button,
+.camera-button,
+.send-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.send-button.active {
+  color: var(--active-icon);
+}
+
+/* Scrollbar styling */
+.chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: var(--border-color);
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--secondary-text);
+  border-radius: 2px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 500px) {
+  .instagram-chat {
+    height: 100vh;
+    max-width: 100%;
+    width: 100vw;
+    border-radius: 0;
+  }
+  
+  .chat-header {
+    padding: 12px 14px;
+  }
+  
+  .chat-messages {
+    padding: 12px;
+  }
+  
+  .message-container {
+    max-width: 85%;
+  }
+  
+  .chat-input-container {
+    padding: 10px 14px;
+  }
+}
